@@ -1,0 +1,42 @@
+{
+  "name": "finance-backend",
+  "version": "1.0.0",
+  "description": "Finance Data Processing and Access Control Backend",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "start-simple": "node src/app-simple.js",
+    "dev": "nodemon src/app.js",
+    "test": "jest",
+    "init-db": "node src/database/init.js",
+    "seed-db": "node src/database/seedData.js",
+    "init-mongo": "node src/database/mongoInit.js",
+    "seed-mongo": "node src/database/mongoSeedData.js",
+    "seed-simple": "node src/seed-simple.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "joi": "^17.9.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.21.0",
+    "node-fetch": "^3.3.2",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "jest": "^29.6.2",
+    "nodemon": "^3.0.1",
+    "supertest": "^6.3.3"
+  },
+  "keywords": [
+    "finance",
+    "backend",
+    "api",
+    "access-control"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,250 @@
+### Finance Backend API Test Examples
+### Use with VS Code REST Client extension or similar tools
+
+# Base URL
+@baseUrl = http://localhost:3000/api
+
+###
+### Authentication
+###
+
+# Login as Admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@finance.com",
+  "password": "admin123"
+}
+
+###
+# Login as Viewer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "viewer@example.com",
+  "password": "password123"
+}
+
+###
+# Login as Analyst
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "analyst@example.com",
+  "password": "password123"
+}
+
+###
+### Store tokens (replace with actual tokens from login responses)
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTY0MjM0NTY3OCwiZXhwIjoxNjQyNDMyMDc4fQ
+@viewerToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImlhdCI6MTY0MjM0NTY3OCwiZXhwIjoxNjQyNDMyMDc4fQ
+@analystToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjMsImlhdCI6MTY0MjM0NTY3OCwiZXhwIjoxNjQyNDMyMDc4fQ
+
+###
+### User Management (Admin Only)
+###
+
+# Get all users
+GET {{baseUrl}}/users
+Authorization: Bearer {{adminToken}}
+
+###
+# Create new user
+POST {{baseUrl}}/users
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "username": "newuser",
+  "email": "newuser@example.com",
+  "password": "password123",
+  "role_id": 2
+}
+
+###
+# Get user by ID
+GET {{baseUrl}}/users/1
+Authorization: Bearer {{adminToken}}
+
+###
+# Update user
+PUT {{baseUrl}}/users/2
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "inactive"
+}
+
+###
+### Financial Records
+###
+
+# Get all financial records (Admin)
+GET {{baseUrl}}/financial-records
+Authorization: Bearer {{adminToken}}
+
+###
+# Get all financial records (Viewer)
+GET {{baseUrl}}/financial-records
+Authorization: Bearer {{viewerToken}}
+
+###
+# Get financial records with filters
+GET {{baseUrl}}/financial-records?type=income&date_from=2024-01-01&date_to=2024-03-31
+Authorization: Bearer {{analystToken}}
+
+###
+# Create financial record
+POST {{baseUrl}}/financial-records
+Authorization: Bearer {{analystToken}}
+Content-Type: application/json
+
+{
+  "amount": 1500.00,
+  "type": "income",
+  "category": "Freelance",
+  "date": "2024-04-01",
+  "description": "Web development project"
+}
+
+###
+# Create expense record
+POST {{baseUrl}}/financial-records
+Authorization: Bearer {{analystToken}}
+Content-Type: application/json
+
+{
+  "amount": 85.50,
+  "type": "expense",
+  "category": "Dining",
+  "date": "2024-04-02",
+  "description": "Lunch with client"
+}
+
+###
+# Get financial record by ID
+GET {{baseUrl}}/financial-records/1
+Authorization: Bearer {{viewerToken}}
+
+###
+# Update financial record
+PUT {{baseUrl}}/financial-records/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "description": "Updated monthly salary description"
+}
+
+###
+# Delete financial record
+DELETE {{baseUrl}}/financial-records/2
+Authorization: Bearer {{adminToken}}
+
+###
+### Dashboard and Analytics
+###
+
+# Get comprehensive dashboard data
+GET {{baseUrl}}/dashboard
+Authorization: Bearer {{analystToken}}
+
+###
+# Get dashboard overview
+GET {{baseUrl}}/dashboard/overview
+Authorization: Bearer {{viewerToken}}
+
+###
+# Get summary statistics
+GET {{baseUrl}}/financial-records/summary/stats
+Authorization: Bearer {{analystToken}}
+
+###
+# Get category-wise summary
+GET {{baseUrl}}/financial-records/summary/categories
+Authorization: Bearer {{analystToken}}
+
+###
+# Get monthly trends
+GET {{baseUrl}}/financial-records/summary/trends
+Authorization: Bearer {{analystToken}}
+
+###
+# Get recent activity
+GET {{baseUrl}}/financial-records/summary/recent?limit=5
+Authorization: Bearer {{viewerToken}}
+
+###
+### Role Management (Admin Only)
+###
+
+# Get all roles
+GET {{baseUrl}}/roles
+Authorization: Bearer {{adminToken}}
+
+###
+# Create new role
+POST {{baseUrl}}/roles
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "manager",
+  "permissions": ["read_dashboard", "read_records", "read_analytics", "write_records"]
+}
+
+###
+# Get users by role
+GET {{baseUrl}}/roles/2/users
+Authorization: Bearer {{adminToken}}
+
+###
+### Error Testing
+###
+
+# Test invalid login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "invalid@example.com",
+  "password": "wrongpassword"
+}
+
+###
+# Test unauthorized access
+GET {{baseUrl}}/users
+Authorization: Bearer {{viewerToken}}
+
+###
+# Test validation error
+POST {{baseUrl}}/financial-records
+Authorization: Bearer {{analystToken}}
+Content-Type: application/json
+
+{
+  "amount": -100,
+  "type": "invalid_type",
+  "category": "",
+  "date": "invalid-date"
+}
+
+###
+# Test missing token
+GET {{baseUrl}}/financial-records
+
+###
+### Health Check
+###
+
+GET {{baseUrl}}/health
+
+###
+### API Documentation
+###
+
+GET {{baseUrl}}/
